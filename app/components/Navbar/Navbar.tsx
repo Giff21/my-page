@@ -12,7 +12,7 @@ const Navbar: React.FC = () => {
             <a href="/">Home</a>
           </li>
           <li>
-            <a href="/cv">CV</a>
+            <a href="/CV">CV</a>
           </li>
         </ul>
       </div>
