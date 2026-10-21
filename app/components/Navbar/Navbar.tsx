@@ -4,10 +4,11 @@ import "./Navbar.css";
 const Navbar: React.FC = () => {
   return (
     <nav className="navbar" role="navigation">
-      <div className="navbar-left"></div>
-
+      <div className="navbar-left">
+        <p className="testLeft">test left</p>
+      </div>
       <div className="navbar-center">
-        <ul>
+        <ul className="navbar-links">
           <li>
             <a href="/">Home</a>
           </li>
@@ -17,7 +18,9 @@ const Navbar: React.FC = () => {
         </ul>
       </div>
 
-      <div className="navbar-right"></div>
+      <div className="navbar-right">
+        <p className="testRight">test right</p>
+      </div>
     </nav>
   );
 };
