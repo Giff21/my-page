@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Navbar from "./components/Navbar/Navbar";
+import Footer from "./components/Footer/Footer";
+import BckgroundImage from "./components/Footer/BckgroundImage";
+
 export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -13,10 +16,11 @@ export default function Home() {
           height={20}
           priority
         />
+        <BckgroundImage />
         <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
+            <code className="rounded bg-black/6 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
               page.tsx
             </code>{" "}
             file.
@@ -65,6 +69,7 @@ export default function Home() {
           </a>
         </div>
       </main>
+      <footer />
     </div>
   );
 }
