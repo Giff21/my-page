@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
-import BckgroundImage from "./components/Footer/BckgroundImage";
+import BckgroundImage from "./components/BckgroundImage/BckgroundImage";
 
 export default function Home() {
   return (
@@ -12,8 +12,6 @@ export default function Home() {
         <h1 className="text-3xl font-bold text-center sm:text-left">
           Home Page
         </h1>
-
-        <img src="/WarT_10thAnniversary.jpg" alt="Background" />
         <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
             To get started, edit the{" "}

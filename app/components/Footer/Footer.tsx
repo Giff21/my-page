@@ -1,6 +1,6 @@
 import React from "react";
 import "./Footer.css";
-import BckgroundImage from "./BckgroundImage";
+import BckgroundImage from "../BckgroundImage/BckgroundImage";
 
 const Footer: React.FC = () => {
   return (
