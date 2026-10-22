@@ -18,12 +18,13 @@
 .navbar-center .navbar-links {
   list-style-type: none;
   display: flex;
-  margin: 0;
+  margin: 1rem;
   padding: 0;
 }
 
 .navbar-center .navbar-links li {
   margin-right: 1rem;
+  margin-left: 1rem;
 }
 
 .navbar-center .navbar-links a {
