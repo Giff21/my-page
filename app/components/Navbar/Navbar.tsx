@@ -16,6 +16,9 @@ const Navbar: React.FC = () => {
             <a href="/CV">CV</a>
           </li>
           <li>
+            <a href="/To Do">To Do</a>
+          </li>
+          <li>
             <a href="/War-Thunder">War Thunder</a>
           </li>
         </ul>
