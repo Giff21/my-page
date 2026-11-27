@@ -1,20 +1,31 @@
 "use server"; //pout compilateur. précise code est pur serveur
 
-import { cacheTag, revalidateTag } from "next/cache";
-
-const tasks: string[] = [];
+import { cacheTag, updateTag } from "next/cache";
+import { db } from "../../db";
+import { tasksTable } from "../../db/schema";
+import { eq } from "drizzle-orm";
 
 export async function getTask() {
   "use cache";
   cacheTag("task");
-  return tasks;
+  const result = await db.select().from(tasksTable);
+  return result;
 }
 
 export async function createTask(form: FormData) {
   const task = form.get("taskName")?.toString();
   if (task) {
-    tasks.push(task);
+    await db.insert(tasksTable).values({ title: task }); // géné quand utilise db faut await avant
   }
+  updateTag("task");
 }
 
-revalidateTag("task", "max"); //relaod task (here, when new added -> cacheTag)
+export async function deleteTask(form: FormData) {
+  const task = form.get("taskId");
+  if (task) {
+    await db.delete(tasksTable).where(eq(tasksTable.id, task.toString())); // eq --> compare taskTable.id avec task.toString() (car task est un FormData donc pas string)
+  }
+  updateTag("task");
+}
+
+//revalidateTag("task", "max"); //relaod task (here, when new added -> cacheTag)
