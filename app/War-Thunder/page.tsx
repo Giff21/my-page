@@ -8,12 +8,13 @@ export default function WarThunder() {
       <head>
         <title>War Thunder</title>
       </head>
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+      <main className="flex flex-1 w-full max-w flex-col items-center justify-between bg-white dark:bg-black sm:items-start">
         <div>
           <Navbar />
           <BckgroundImage
             src="/WarT_10thAnniversary.jpg"
             alt="War Thunder 10th Anniversary"
+            h2txt="War Thunder game page"
           />
           <p> not here</p>
         </div>
