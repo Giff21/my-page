@@ -6,5 +6,11 @@ export const tasksTable = pgTable("tasks", {
   done: boolean().default(false).notNull(),
 });
 
+export const usersTable = pgTable("users", {
+  id: uuid().defaultRandom().primaryKey(),
+  login: text().notNull().unique(),
+  password: text().notNull(),
+});
+
 // "npx drizzle-kit push" a chaque changement de schema pour mettre a jour la base de données
 // a changer pour l'exam
