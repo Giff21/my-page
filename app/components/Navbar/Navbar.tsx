@@ -7,6 +7,7 @@ const Navbar: React.FC = () => {
       <div className="navbar-left">
         <p className="testLeft">test left</p>
       </div>
+
       <div className="navbar-center">
         <ul className="navbar-links">
           <li>
@@ -28,7 +29,7 @@ const Navbar: React.FC = () => {
       </div>
 
       <div className="navbar-right">
-        <p className="testRight">test right</p>
+        <a href="/login">Login</a>
       </div>
     </nav>
   );
