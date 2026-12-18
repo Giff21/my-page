@@ -1,25 +1,38 @@
-export default function BckgroundImage(
-  imagebck: { src: string; alt: string },
-  h2txt: string,
-) {
+import type { StaticImageData } from "next/image";
+
+type BckgroundImageProps = {
+  imagebck: { src: string | StaticImageData; alt: string };
+  opacity?: number;
+  h2txt?: string;
+};
+
+export default function BckgroundImage({
+  imagebck,
+  opacity = 0.25,
+  h2txt,
+}: BckgroundImageProps) {
   const backgroundImageStyle = {
     backgroundImage: `url("${imagebck.src}")`,
     backgroundSize: "cover",
     backgroundPosition: "center",
-    height: "50vh",
-    width: "50vw",
-    color: "white",
-    margin: 0,
-    padding: 0,
-    display: "flex",
-    flexDirection: "row",
     alignItems: "center",
-    opacity: 0.45,
+    opacity: opacity,
   };
 
+  const resolvedSrc =
+    typeof imagebck.src === "string" ? imagebck.src : imagebck.src.src;
+
   return (
-    <div style={backgroundImageStyle}>
-      <h2>{h2txt}</h2>
+    <div
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      style={{ opacity }}
+    >
+      <img
+        src={resolvedSrc}
+        alt={imagebck.alt}
+        className="h-full w-full object-cover object-center"
+      />
+      {h2txt ? <h2 className="sr-only">{h2txt}</h2> : null}
     </div>
   );
 }
