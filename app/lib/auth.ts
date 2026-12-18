@@ -10,6 +10,20 @@ import { redirect } from "next/navigation";
 export async function register(form: FormData) {
   const login = String(form.get("login"));
   const password = String(form.get("password"));
+
+  // if (!login || !password) {
+  //   throw new Error("<p>Login and password are required</p>");
+  // }
+
+  const existingUsers = await db
+    .select()
+    .from(usersTable)
+    .where(eq(usersTable.login, login));
+
+  if (existingUsers.length > 0) {
+    //<p>User already exists</p>
+  }
+
   await db.insert(usersTable).values({
     login, // short for login: login
     password: await hash(password, 10),
