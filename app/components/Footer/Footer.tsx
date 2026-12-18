@@ -5,7 +5,6 @@ import BckgroundImage from "../BckgroundImage/BckgroundImage";
 const Footer: React.FC = () => {
   return (
     <footer className="footer">
-      <BckgroundImage />
       <div className="footer-left"></div>
 
       <div className="footer-center">

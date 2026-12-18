@@ -10,7 +10,7 @@ export default function CVEntry(props: CVEntryProps) {
   return (
     <div>
       <h3>
-        {props.title}, {props.employer}({props.date})
+        {props.title}, {props.employer}()
       </h3>
       {props.children}
     </div>

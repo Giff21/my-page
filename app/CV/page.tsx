@@ -7,7 +7,7 @@ export default function CV() {
       <Navbar />
       <div>
         <h1>My CV</h1>
-        <CVEntry title="JF" employer="NONE" date="21/10/2026" />
+        <CVEntry title="JF" employer="NONE" />
       </div>
     </div>
   );

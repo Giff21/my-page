@@ -1,4 +1,4 @@
-"use server"; //pout compilateur. précise code est pur serveur
+"use server"; //pour compilateur. précise code est pur serveur
 
 import { cacheTag, updateTag } from "next/cache";
 import { db } from "../../db";
